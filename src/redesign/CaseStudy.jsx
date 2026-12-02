@@ -39,8 +39,16 @@ function NetCalculator() {
   )
 }
 
+// A screenshot with a darkSrc gets one image per theme, like ProjectVisual.
+function screenshotVariants(screenshot) {
+  return screenshot.darkSrc
+    ? [['theme-light', screenshot.src], ['theme-dark', screenshot.darkSrc]]
+    : [[undefined, screenshot.src]]
+}
+
 export default function CaseStudy({ project, nextProject }) {
   const detail = project.caseStudy
+  const shots = screenshotVariants(project.screenshot)
   const architecture = project.sections.find(([heading]) => heading === 'Architecture')[1]
   const scope = project.sections.find(([heading]) => heading === 'Current scope')[1]
   return (
@@ -62,14 +70,17 @@ export default function CaseStudy({ project, nextProject }) {
           <ArrowLink href="#walkthrough">Follow the walkthrough</ArrowLink>
           <ArrowLink href="#evidence">Inspect the evidence</ArrowLink>
           {detail.alias && <ArrowLink href="#alias-study">Invented-name results</ArrowLink>}
+          {detail.findings && <ArrowLink href="#findings">Reward hacks found</ArrowLink>}
           {detail.demo && <ArrowLink href={detail.demo.href}>{detail.demo.label}</ArrowLink>}
           <GitHubLink href={project.repo} aria-label={`${project.name} on GitHub`} />
         </div>
       </header>
       <figure className="product-screenshot">
-        <a data-full-image href={project.screenshot.src} aria-label={`View full-size ${project.name} screenshot`}>
-          <img src={project.screenshot.src} alt={project.screenshot.alt} width={project.screenshot.width} height={project.screenshot.height} loading="lazy" decoding="async" />
-        </a>
+        {shots.map(([theme, src]) => (
+          <a key={src} className={theme} data-full-image href={src} aria-label={`View full-size ${project.name} screenshot`}>
+            <img src={src} alt={project.screenshot.alt} width={project.screenshot.width} height={project.screenshot.height} loading="lazy" decoding="async" />
+          </a>
+        ))}
         <figcaption>
           <div className="screenshot-caption">
             <p>{project.screenshot.caption}</p>
@@ -78,7 +89,9 @@ export default function CaseStudy({ project, nextProject }) {
                 (<a href={project.screenshot.credit.license}>CC BY 4.0</a>), visualized with compression.</p>
             )}
           </div>
-          <a data-full-image href={project.screenshot.src}>View full size <span className="arrow" aria-hidden="true"><span>↗</span></span></a>
+          {shots.map(([theme, src]) => (
+            <a key={src} className={theme} data-full-image href={src}>View full size <span className="arrow" aria-hidden="true"><span>↗</span></span></a>
+          ))}
         </figcaption>
       </figure>
       <div className="reading-column">
@@ -120,6 +133,20 @@ export default function CaseStudy({ project, nextProject }) {
           </dl>
           <SourceLink project={project} source={detail.decision.source} />
         </section>
+        {detail.findings && (
+          <section id="findings" aria-labelledby="findings-heading">
+            <h2 id="findings-heading">{detail.findings.heading}</h2>
+            <p>{detail.findings.intro}</p>
+            <dl className="decision-story">
+              {detail.findings.items.map(([title, text, source]) => (
+                <div key={title}>
+                  <dt>{title}</dt>
+                  <dd>{text} <SourceLink project={project} source={source} /></dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
         {detail.alias && (
           <section id="alias-study" aria-labelledby="alias-study-heading">
             <h2 id="alias-study-heading">{detail.alias.heading}</h2>
