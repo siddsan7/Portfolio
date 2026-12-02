@@ -676,7 +676,8 @@ a:focus-visible .arrow.down > span {
 .music-print {
   background: var(--lilac);
 }
-.project-visual.audio {
+.project-visual.audio,
+.project-visual.safety {
   background: var(--surface);
 }
 .project-visual.logistics {
@@ -702,11 +703,17 @@ a:focus-visible .arrow.down > span {
   }
 }
 .project-visual .theme-dark,
-[data-theme='dark'] .project-visual .theme-light {
+[data-theme='dark'] .project-visual .theme-light,
+.product-screenshot .theme-dark,
+[data-theme='dark'] .product-screenshot .theme-light {
   display: none;
 }
-[data-theme='dark'] .project-visual .theme-dark {
+[data-theme='dark'] .project-visual .theme-dark,
+[data-theme='dark'] .product-screenshot > .theme-dark {
   display: block;
+}
+[data-theme='dark'] .product-screenshot figcaption > .theme-dark {
+  display: inline-flex;
 }
 .project-visual figcaption {
   font-family: var(--mono);
