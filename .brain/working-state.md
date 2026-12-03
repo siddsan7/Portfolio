@@ -21,7 +21,7 @@ AI engineering is the primary focus; music is a recurring problem domain. No ava
 
 Active site is `src/redesign`, statically rendered with an optional hydrated navigation island. Experience from the supplied résumé appears before projects. `caseStudies.js` owns pinned evidence, architecture flows, decision stories and guided walkthroughs. `calculator.js` progressively enhances one explicitly illustrative Dispatcher formula; core content, native links/details and source example work without JavaScript. Details in architecture.md and docs/hiring-refresh.md.
 
-HCG remains a historical October 2 report: 40 structural cases, intent9/12, mixed10 median7.25s, recommendation10 median10.73s against8s,12/40 fallbacks. Another chat owns HCG remediation. No source edits or paid evals were made here. Handoff: docs/handoffs/hcg-reliability-and-latency.md.
+HCG card and case study (PR #22, 2026-12-02) lead with the November 29 latency study, pinned to HCG main 34cd867: full answer 5.03 → 2.27 s median, model cost −95%, fallbacks 13/40 → 2/40, 40/40 benchmark cases pass. These are local timings with live models; the October 2 production recommendation median (10.73 s) stays on the page as the production caveat. Figures and limits: project-research.md. HCG remediation happens in the HCG repo, not here; no paid evals were run from this repo.
 
 ToneScope commit1c32a38 reports authored deterministic development tasks15/24→24/24 and compression16/16 versus unchanged1/16. Model records were blocked; no live-model claim. Actual isolated native capture observes Output0→+2→0dB and exact full-control restoration. Authentic screenshot source/conditions are in docs/visuals/tonescope-walkthrough-capture.md. No paid model/hardware playback claim.
 
