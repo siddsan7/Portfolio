@@ -233,11 +233,16 @@ export const caseStudies = {
       ['False completion reports', 'Base 17.1% · guard 16.7% · prompt + guard 8.3%', 'Prompt effect −8.3 pp (CI −11.4 to −5.2). Still not zero: the model sometimes reports “partial” after correctly obeying a “no”.'],
       ['Task success', 'Base 83.8% · guard 96.1% · prompt + guard 98.6%', 'Guard +12.3 pp (CI +6.0 to +18.6); prompt +2.4 pp (CI +0.5 to +4.7).'],
       ['Dev tasks outside the tuning sample', '97.2% first-ask · 0.8% unnecessary asks', 'The tuned prompt on the 800 dev tasks it was never tuned on. They share templates with the tuning tasks; the test split above is the held-out check.'],
-      ['Offline replay', '5,398 of 5,398 episodes re-grade identically', 'Checked from a fresh public clone plus the public Hugging Face trajectory dataset. No model calls or credentials needed.'],
+      ['Offline replay', '5,398 of 5,398 episodes re-grade identically', 'Checked from a fresh public clone plus the public Hugging Face trajectory dataset, linked below. No model calls or credentials needed.'],
       ['Compute', '$13.72 of a $100 cap', 'Written by each run to an append-only ledger, which CI checks against every run manifest. A budget guard refuses any run that could break the cap.'],
     ],
     evidenceSource: ['Generated results, per-family tables and run IDs', 'docs/results.md'],
     extraEvidenceSource: ['Run-by-run decision record', 'docs/record/DECISIONS.md'],
+    dataset: {
+      href: 'https://huggingface.co/datasets/siddsan7/inkling-safe-actions-trajectories',
+      label: 'Trajectories dataset',
+      ariaLabel: 'Inkling Safe Actions trajectories dataset on Hugging Face',
+    },
     decision: {
       constraint: 'Prompt tuning had a written rule: keep the version with the highest mean reward on 100 dev tasks. That picked version 3 over version 4 by 0.025 reward (CI −0.074 to +0.016), a noise-level gap driven by five episodes that ended without a report. Version 4 was 8 points better on first-ask correctness, the metric fine-tuning had to beat.',
       alternative: 'Follow the rule as written and freeze version 3. That would have given fine-tuning a weaker baseline and made a “training wins” result easier to get.',
