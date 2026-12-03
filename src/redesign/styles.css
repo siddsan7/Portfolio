@@ -8,6 +8,14 @@
   font-style: normal;
   font-display: swap;
 }
+/* Karrik draws → as a chevron that reads like "greater than"; take the arrow from a system font. */
+@font-face {
+  font-family: Karrik;
+  src: local('Arial'), local('ArialMT'), local('Helvetica'), local('Roboto'), local('Roboto-Regular'), local('Segoe UI');
+  font-weight: 400;
+  font-style: normal;
+  unicode-range: U+2192;
+}
 :root {
   --paper: #f6f2ec;
   --ink: #302438;
@@ -1324,12 +1332,54 @@ a:focus-visible .arrow.down > span {
   grid-column: 1 / -1;
   font-size: 14px;
 }
-.evidence-hint {
-  display: none;
-  font-size: 14px;
-}
+/* Phones: stack each row (label, result, conditions) so nothing needs a sideways scroll. */
 @media (max-width: 639px) {
-  .evidence-hint { display: block; }
+  .evidence-scroll {
+    overflow-x: visible;
+  }
+  .evidence-table {
+    min-width: 0;
+  }
+  .evidence-table,
+  .evidence-table caption,
+  .evidence-table tbody,
+  .evidence-table tr,
+  .evidence-table th,
+  .evidence-table td {
+    display: block;
+  }
+  .evidence-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .evidence-table tr {
+    padding: 14px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .evidence-table th,
+  .evidence-table td,
+  .evidence-table th:first-child,
+  .evidence-table td:nth-child(2) {
+    width: auto;
+    padding: 4px 10px;
+    border-top: 0;
+  }
+  .evidence-table th[scope='row'] {
+    color: var(--ink);
+    font-size: 16px;
+  }
+  .evidence-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--copper);
+  }
 }
 .net-calculator label {
   font-size: 15px;

@@ -100,13 +100,12 @@ export default function CaseStudy({ project, nextProject }) {
         <section id="evidence">
           <h2>Evidence at a glance</h2>
           <p>{detail.evidenceIntro}</p>
-          <p className="evidence-hint">Scroll the table horizontally to read all conditions and limits.</p>
           <div className="evidence-scroll" tabIndex="0" role="region" aria-label={`${project.name} evidence table`}>
             <table className="evidence-table">
               <caption>Results, conditions, and what they establish</caption>
               <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Conditions and limits</th></tr></thead>
               <tbody>{detail.evidence.map(([check, result, conditions]) => (
-                <tr key={check}><th scope="row">{check}</th><td>{result}</td><td>{conditions}</td></tr>
+                <tr key={check}><th scope="row">{check}</th><td data-label="Result">{result}</td><td data-label="Conditions and limits">{conditions}</td></tr>
               ))}</tbody>
             </table>
           </div>
@@ -165,7 +164,7 @@ export default function CaseStudy({ project, nextProject }) {
               <thead><tr><th scope="col">Arm</th><th scope="col">Success</th><th scope="col">Detail</th></tr></thead>
               <tbody>
                 {detail.alias.results.map(([arm, rate, note]) => (
-                  <tr key={arm}><th scope="row">{arm}</th><td>{rate}</td><td>{note}</td></tr>
+                  <tr key={arm}><th scope="row">{arm}</th><td data-label="Success">{rate}</td><td data-label="Detail">{note}</td></tr>
                 ))}
               </tbody>
             </table>
