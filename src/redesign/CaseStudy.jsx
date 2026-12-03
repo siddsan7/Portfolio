@@ -1,5 +1,5 @@
 import ArrowLink from './ArrowLink.jsx'
-import { GitHubLink } from './BrandLinks.jsx'
+import { GitHubLink, HuggingFaceLink } from './BrandLinks.jsx'
 
 function SourceLink({ project, source }) {
   return (
@@ -112,6 +112,11 @@ export default function CaseStudy({ project, nextProject }) {
           </div>
           <SourceLink project={project} source={detail.evidenceSource} />
           {detail.extraEvidenceSource && <SourceLink project={project} source={detail.extraEvidenceSource} />}
+          {detail.dataset && (
+            <div className="dataset-link">
+              <HuggingFaceLink href={detail.dataset.href} aria-label={detail.dataset.ariaLabel}>{detail.dataset.label}</HuggingFaceLink>
+            </div>
+          )}
         </section>
         <section id="architecture">
           <h2>Architecture</h2><p>{architecture}</p>
@@ -210,7 +215,12 @@ export default function CaseStudy({ project, nextProject }) {
         <section className="sources">
           <h2>Source evidence</h2>
           <p>Implementation and documentation pinned to the reviewed source revision.</p>
-          <ul>{project.sources.map(source => <li key={source[1]}><SourceLink project={project} source={source} /></li>)}</ul>
+          <ul>
+            {project.sources.map(source => <li key={source[1]}><SourceLink project={project} source={source} /></li>)}
+            {detail.dataset && (
+              <li><HuggingFaceLink href={detail.dataset.href} aria-label={detail.dataset.ariaLabel}>{detail.dataset.label}</HuggingFaceLink></li>
+            )}
+          </ul>
         </section>
         <div className="next-project">
           <p className="eyebrow">Continue exploring</p>

@@ -356,6 +356,7 @@ section[id],
   transition:
     background-color 200ms,
     border-color 200ms,
+    box-shadow 200ms,
     transform 160ms var(--ease-out);
 }
 .brand-button:active {
@@ -413,6 +414,30 @@ section[id],
 [data-theme='dark'] .linkedin-button:focus-visible {
   background: #a8d4ff;
   border-color: #a8d4ff;
+}
+/* Hugging Face's own buttons: white with a grey border in light mode, its
+   dark greys in dark mode, and the brand yellow as the hover ring. */
+.huggingface-button {
+  border-color: #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #1f2937;
+}
+.huggingface-button:hover,
+.huggingface-button:focus-visible {
+  background: #f9fafb;
+  border-color: #ffd21e;
+  box-shadow: 0 0 0 2px #ffd21e;
+}
+[data-theme='dark'] .huggingface-button {
+  background: #111827;
+  border-color: #374151;
+  color: #e5e7eb;
+}
+[data-theme='dark'] .huggingface-button:hover,
+[data-theme='dark'] .huggingface-button:focus-visible {
+  background: #1f2937;
+  border-color: #ffd21e;
 }
 @media (prefers-reduced-motion: reduce) {
   .brand-button,
@@ -959,6 +984,9 @@ a:focus-visible .arrow.down > span {
 }
 .reading-column li + li {
   margin-top: 10px;
+}
+.dataset-link {
+  margin-top: 20px;
 }
 .sources {
   border-top: 1px solid var(--rule);
