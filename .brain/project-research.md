@@ -5,19 +5,21 @@ Reviewed 2026-10-19 through the connected GitHub tool. This is source review, no
 ## Harmonic Color Graph — lead AI engineering case study
 
 Repository: https://github.com/siddsan7/HarmonicColorGraph
-Reviewed tree: 1db9cbf6a2cc57c34e76ec2f9ff862a5b7e3aa38.
+Reviewed tree: 1db9cbf6a2cc57c34e76ec2f9ff862a5b7e3aa38; latency results re-reviewed 2026-12-02 at main 34cd867719b79943ff9eec518d2b05a6fed6fc4f (the case study pins this).
 
 - Harmonic intelligence workbench: chord/Roman-numeral analysis, corpus-backed next-chord recommendations, graph exploration, generation, similarity, playback, and a grounded assistant.
 - Next.js frontend and FastAPI backend. Typed harmonic tools are shared across deterministic services and the LangGraph/Claude assistant; tools carry fact IDs/evidence. MCP exposes the tools too.
-- Explanations undergo grounding validation, one repair attempt, then deterministic fallback. Streaming partial text follows validation. Rate limits, conservative cost reservations, and audit records bound model use.
+- Explanations stream claim by claim; each claim is validated against its cited evidence before it is sent, and invalid claims are dropped. Claude Haiku 5.5 drafts; Sonnet 5.5 runs once only if no claim validates, then deterministic fallback. A validated opening claim is sent before the model call; a read-only lookup runs in parallel with intent parsing; prompt caching on both models. Rate limits, conservative cost reservations, and audit records bound model use.
 - Recommendation source implements offline-trained feature weights, bounded user intent, plausibility filtering, and diversity selection. Do not reduce this project to a chatbot wrapper.
 - Dated production evaluation documents 40 cases, 100% schema validity/routing/tool correctness, and 75% intent match on only 12 intent-scored cases (9/12). A predeclared ten-query route-balanced median was 7,250.5 ms. The ten recommendation queries had a 10,734 ms median and failed the 8-second target; 12/40 responses used labeled fallbacks. These are scoped, historical reported results, not general guarantees or current independent measurements. Do not describe the intent metric as 30/40 or as a human musical-satisfaction measure.
+- November 29, 2026 latency study (`docs/eval/assistant-latency-2026-11-29.md`), now the case study's lead evidence. Same 50 warm requests before (main 7a95f1f) and after (integrated 6d292d3), live Haiku/Sonnet 5.5, local uvicorn server with seeded tools and SQLite, client-measured over SSE. Full answer 5.03 → 2.27 s median, 8.63 → 3.99 s p95; suggestions 1.44 → 0.07 s median, 3.64 → 1.62 s p95; first explanation after suggestions 3.80 → 0.004 s median. All five latency targets pass (suggestions p50 ≤1 s/p95 ≤2 s; first explanation p50 ≤1.5 s/p95 ≤3 s; full answer p95 ≤5 s). Live 40-case benchmark: model cost $1.08 (`f76/main.md`) → $0.056 (`f76/full-answer.md`), −95%; fallbacks 13/40 → 2/40, both by-design clarifications; 40/40 pass and all ten scores match main, intent 10/12 (83.3%) both before and after. Do not present these as production timings, and do not compare the 10/12 directly with the October 9/12 (different runs). Production DB and browser-rendered timing remain unmeasured.
 - README mixes old future-phase text/open gates with newer implemented features. Reconcile against dated evidence before publishing status or performance claims.
 
 Sources:
 - https://github.com/siddsan7/HarmonicColorGraph/blob/main/harmonic-color-graph/README.md
 - https://github.com/siddsan7/HarmonicColorGraph/blob/main/harmonic-color-graph/backend/app/recommend/scorer.py
 - https://github.com/siddsan7/HarmonicColorGraph/blob/main/harmonic-color-graph/docs/eval/ai-production-2026-10-02.md
+- https://github.com/siddsan7/HarmonicColorGraph/blob/main/harmonic-color-graph/docs/eval/assistant-latency-2026-11-29.md
 
 Proposed story: making musical recommendations inspectable through domain tools, grounded explanations, and explicit evaluation. Visual candidates: progression graph, recommendation breakdown, cited assistant response.
 

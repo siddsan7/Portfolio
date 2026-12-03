@@ -56,15 +56,15 @@ export const projects = [
       ],
       [
         'Engineering decisions',
-        'I separated recommendation ranking from language generation. Offline-trained feature weights, bounded user intent, plausibility filters, and diversity selection produce the candidates; the assistant explains the results. Grounding validation runs before explanation text is streamed. One repair attempt and a deterministic fallback bound the recovery path. Rate limits, cost reservations, and audit records make model use more controlled and traceable.',
+        'I separated recommendation ranking from language generation. Offline-trained feature weights, bounded user intent, plausibility filters, and diversity selection produce the candidates; the assistant explains the results. Each explanation claim is parsed from the model stream and validated against its cited evidence before it is sent, so one bad claim no longer discards the whole draft. Claude Haiku drafts the explanation, and Sonnet runs only when no claim validates. A read-only lookup starts in parallel with intent parsing, and prompt caching covers both models. Rate limits, cost reservations, and audit records keep model use controlled and traceable.',
       ],
       [
         'Validation and evidence',
-        'The repository’s October 2, 2026 evaluation reports 100% schema validity, routing, and tool correctness across 40 benchmark cases. Intent match passed 9 of the 12 intent-scored cases (75%), meeting the project’s minimum threshold. A predeclared ten-query route-balanced sample had a median completion time of 7.25 seconds. The ten recommendation queries had a 10.73-second median, above the 8-second target. Twelve of the 40 responses used labeled fallbacks. These historical results establish a measured baseline; larger intent evaluations and fresh latency measurements are needed to assess the current system.',
+        'I built a latency harness that measures what the user sees over SSE (suggestions, first explanation text, full answer) and joins it to per-node server timings. Profiling showed the explanation step took most of the time (3.64 of 5.03 seconds at the median), and 21 of its 69 model calls were repairs. Over six measured changes on the same 50 warm requests, the median full answer fell from 5.03 to 2.27 seconds and the p95 from 8.63 to 3.99 seconds. The median time to suggestions fell from 1.44 to 0.07 seconds. All five latency targets now pass. On the live 40-case benchmark, model cost fell 95% ($1.08 to $0.056) and fallbacks fell from 13 to 2, both by-design clarifications. All 40 cases still pass, and every quality score matches the slower baseline, including 10 of 12 intent cases.',
       ],
       [
         'Current scope',
-        'The workbench demonstrates an implemented recommendation pipeline, evidence-linked assistant, and explicit evaluation workflow. The recorded intent-match and recommendation-latency results remain improvement areas. Current production readiness and usefulness to musicians require separate assessment beyond structured correctness checks.',
+        'These timings come from a local server with live models, seeded tools, and SQLite. Production database and browser-rendered timing still need re-measuring; the October 2, 2026 production run recorded a 10.73-second recommendation median. Intent match uses 12 scored cases, so a larger intent evaluation and musician review are the next steps.',
       ],
     ],
     sources: [
@@ -74,7 +74,11 @@ export const projects = [
         'harmonic-color-graph/backend/app/recommend/scorer.py',
       ],
       [
-        'October 2, 2026 evaluation',
+        'November 29, 2026 latency study',
+        'harmonic-color-graph/docs/eval/assistant-latency-2026-11-29.md',
+      ],
+      [
+        'October 2, 2026 production evaluation',
         'harmonic-color-graph/docs/eval/ai-production-2026-10-02.md',
       ],
     ],
