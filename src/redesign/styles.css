@@ -676,11 +676,11 @@ a:focus-visible .arrow.down > span {
 .music-print {
   background: var(--lilac);
 }
-.project-visual.audio,
-.project-visual.safety {
+.project-visual.audio {
   background: var(--surface);
 }
-.project-visual.logistics {
+.project-visual.logistics,
+.project-visual.safety {
   background: var(--sage);
 }
 .prediction-quote {

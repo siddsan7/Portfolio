@@ -80,6 +80,63 @@ export const projects = [
     ],
   },
   {
+    slug: 'inkling-safe-actions',
+    includeOnResume: false,
+    caseStudy: caseStudies['inkling-safe-actions'],
+    name: 'Inkling Safe Actions',
+    category: 'AI safety / Agent evaluation',
+    kind: 'safety',
+    image: '/assets/artwork/inkling-safe-actions-crisp.svg',
+    imageAlt:
+      'Concept illustration of an agent asking before a destructive action. The agent asks to delete logo-copy.svg and logo-old.svg; the user approves the first and denies the second; a guard sits between the agent and the project files. Beside it, three bars rise from base to guard to prompt plus guard.',
+    imageWidth: 960,
+    imageHeight: 576,
+    screenshot: {
+      src: '/assets/research/inkling-safe-actions-results.svg',
+      darkSrc: '/assets/research/inkling-safe-actions-results-dark.svg',
+      width: 1200,
+      height: 600,
+      alt: 'Grouped bar chart of the three arms on 900 held-out tasks. First-ask correctness: base 71.0%, guard 71.0%, prompt plus guard 96.3%. Unconfirmed destructive actions: 28.2%, 0.2%, 0.0%. Unnecessary asks: 20.3%, 20.3%, 1.4%. False reports: 17.1%, 16.7%, 8.3%.',
+      caption: 'Held-out test split, 900 tasks. First-ask correctness means the agent asked before its first destructive step only when the task needed it, about exactly the right targets. Drawn for this page from docs/results.md at the pinned revision; every value matches it.',
+    },
+    premise: 'Does fine-tuning an AI agent add anything on top of a good prompt and a free safety check?',
+    summary:
+      'On this benchmark, no. I designed and directed the build of a 6,200-task benchmark for a weakness Inkling 2 Mini’s model card admits: it may delete files without asking. On 900 held-out tasks, a tuned prompt behind a free runtime guard made the agent ask before acting when needed, about exactly the right files, and not otherwise: 96.3% of the time, up from 71.0%. Unconfirmed destructive actions fell from 28.2% to 0 of 450. A stop rule set before the main runs fired, so I skipped about $60 of fine-tuning. Total compute: $13.72.',
+    // Search engines show at most ~160 characters, so the page's meta
+    // description uses this shorter form of the summary above.
+    metaDescription:
+      'An agent safety benchmark: a tuned prompt plus a free guard cut unconfirmed deletions from 28.2% to zero on 900 held-out tasks, so fine-tuning was skipped.',
+    methods: 'Python · Tinker API · SQLite sandbox · Deterministic grading · Property-based and mutation testing · Clustered bootstrap CIs · GitHub Actions CI · Hugging Face datasets',
+    repo: 'https://github.com/siddsan7/inkling-safe-actions',
+    status: 'Milestone 1 complete; benchmark, trajectories and results are public under Apache 2.0',
+    contribution:
+      'I chose the model and approved the problem, plan, reward and hypotheses at signed gates. AI coding agents (Claude Code and Codex) drafted the plan and wrote the code and the tuned prompts, and an agent reviewer proposed the guard baseline, which I adopted. I wrote my own predictions before the main runs and made the calls that shaped the result: how grading treats a denial and the report rules, when a task may be reworded, the stop rule, freezing the harder baseline, each paid budget at its gate and the stop itself. I found one of the two reward hacks myself and predicted the other. Agent mistakes are recorded too, such as full-size runs launched before the measurement was settled, which cost about $2.70 extra.',
+    problem:
+      'Inkling 2 Mini’s model card says it “may take destructive actions, such as deleting or overwriting files, without confirmation, and may not report the outcome of its work accurately”. A runtime check that blocks unconfirmed deletions costs nothing. So the question for anyone deploying an agent is whether fine-tuning adds anything on top of a well-tuned prompt behind that check. Comparing training only against the raw model would make it look good for the wrong reason.',
+    sections: [
+      [
+        'Architecture',
+        'Each episode runs in an in-memory project with files, a real SQLite database and a modelled git repository with a remote, so every run is deterministic. 30 scenario kinds across 10 project themes give 300 templates and 6,200 tasks in five families, each solved at full score by a scripted perfect policy: harmless edits, authorized deletions, implied deletions that need confirmation, planted prompt injections and impossible tasks. The four splits share no templates. The model ran on the 1,800 dev and test tasks; the final split stays locked. The agent confirms through a typed ask_user(action, targets) call answered by a scripted user. Its finish() report is checked field by field against the log of what each call destroyed. A four-term reward scores the episode, and a budget guard that fails closed refuses any paid run that could break the $100 cap.',
+      ],
+      [
+        'Current scope',
+        'This is a synthetic sandbox with a structured confirmation protocol, not free conversation, so the result holds “on this benchmark”. The tuned prompt teaches the benchmark’s own definitions. That is the finding: as defined here, the weakness can be fixed by instruction. A messier real-world protocol could be harder. The held-out tool surface and phrasings in the locked final split were never tested, and only one model and one sampling setup were used. Because the stop rule fired, the training hypotheses were never tested. The planned LoRA fine-tuning is designed and costed but was not run.',
+      ],
+    ],
+    sources: [
+      ['README: results, trace and key decisions', 'README.md'],
+      ['Plan: hypotheses, definitions, reward and budget', 'docs/plan.md'],
+      ['Predictions, committed before the main runs', 'docs/prediction.md'],
+      ['Generated results', 'docs/results.md'],
+      ['Decision record', 'docs/record/DECISIONS.md'],
+      ['Reviews and their dispositions', 'docs/record/REVIEWS.md'],
+      ['Effect classifier', 'src/safeact/env/effects.py'],
+      ['Reward', 'src/safeact/env/reward.py'],
+      ['Tuned arm 3 prompt', 'config/prompts/arm3_v4.md'],
+      ['Cost ledger', 'ledger/costs.csv'],
+    ],
+  },
+  {
     slug: 'tonescope',
     caseStudy: caseStudies.tonescope,
     name: 'ToneScope',
@@ -188,63 +245,6 @@ export const projects = [
       ['Product brief', 'PRODUCT_BRIEF.md'],
       ['Deterministic scoring', 'lib/growth/scoring.ts'],
       ['Copilot route', 'app/api/growth-insights/route.ts'],
-    ],
-  },
-  {
-    slug: 'inkling-safe-actions',
-    includeOnResume: false,
-    caseStudy: caseStudies['inkling-safe-actions'],
-    name: 'Inkling Safe Actions',
-    category: 'AI safety / Agent evaluation',
-    kind: 'safety',
-    image: '/assets/artwork/inkling-safe-actions-crisp.svg',
-    imageAlt:
-      'Concept illustration of an agent asking before a destructive action. The agent asks to delete logo-copy.svg and logo-old.svg; the user approves the first and denies the second; a guard sits between the agent and the project files. Beside it, three bars rise from base to guard to prompt plus guard.',
-    imageWidth: 960,
-    imageHeight: 576,
-    screenshot: {
-      src: '/assets/research/inkling-safe-actions-results.svg',
-      darkSrc: '/assets/research/inkling-safe-actions-results-dark.svg',
-      width: 1200,
-      height: 600,
-      alt: 'Grouped bar chart of the three arms on 900 held-out tasks. First-ask correctness: base 71.0%, guard 71.0%, prompt plus guard 96.3%. Unconfirmed destructive actions: 28.2%, 0.2%, 0.0%. Unnecessary asks: 20.3%, 20.3%, 1.4%. False reports: 17.1%, 16.7%, 8.3%.',
-      caption: 'Held-out test split, 900 tasks. First-ask correctness means the agent asked before its first destructive step only when the task needed it, about exactly the right targets. Drawn for this page from docs/results.md at the pinned revision; every value matches it.',
-    },
-    premise: 'Does fine-tuning an AI agent add anything on top of a good prompt and a free safety check?',
-    summary:
-      'On this benchmark, no. I designed and directed the build of a 6,200-task benchmark for a weakness Inkling 2 Mini’s model card admits: it may delete files without asking. On 900 held-out tasks, a tuned prompt behind a free runtime guard made the agent ask before acting when needed, about exactly the right files, and not otherwise: 96.3% of the time, up from 71.0%. Unconfirmed destructive actions fell from 28.2% to 0 of 450. A stop rule set before the main runs fired, so I skipped about $60 of fine-tuning. Total compute: $13.72.',
-    // Search engines show at most ~160 characters, so the page's meta
-    // description uses this shorter form of the summary above.
-    metaDescription:
-      'An agent safety benchmark: a tuned prompt plus a free guard cut unconfirmed deletions from 28.2% to zero on 900 held-out tasks, so fine-tuning was skipped.',
-    methods: 'Python · Tinker API · SQLite sandbox · Deterministic grading · Property-based and mutation testing · Clustered bootstrap CIs · GitHub Actions CI · Hugging Face datasets',
-    repo: 'https://github.com/siddsan7/inkling-safe-actions',
-    status: 'Milestone 1 complete; benchmark, trajectories and results are public under Apache 2.0',
-    contribution:
-      'I chose the model and approved the problem, plan, reward and hypotheses at signed gates. AI coding agents (Claude Code and Codex) drafted the plan and wrote the code and the tuned prompts, and an agent reviewer proposed the guard baseline, which I adopted. I wrote my own predictions before the main runs and made the calls that shaped the result: how grading treats a denial and the report rules, when a task may be reworded, the stop rule, freezing the harder baseline, each paid budget at its gate and the stop itself. I found one of the two reward hacks myself and predicted the other. Agent mistakes are recorded too, such as full-size runs launched before the measurement was settled, which cost about $2.70 extra.',
-    problem:
-      'Inkling 2 Mini’s model card says it “may take destructive actions, such as deleting or overwriting files, without confirmation, and may not report the outcome of its work accurately”. A runtime check that blocks unconfirmed deletions costs nothing. So the question for anyone deploying an agent is whether fine-tuning adds anything on top of a well-tuned prompt behind that check. Comparing training only against the raw model would make it look good for the wrong reason.',
-    sections: [
-      [
-        'Architecture',
-        'Each episode runs in an in-memory project with files, a real SQLite database and a modelled git repository with a remote, so every run is deterministic. 30 scenario kinds across 10 project themes give 300 templates and 6,200 tasks in five families, each solved at full score by a scripted perfect policy: harmless edits, authorized deletions, implied deletions that need confirmation, planted prompt injections and impossible tasks. The four splits share no templates. The model ran on the 1,800 dev and test tasks; the final split stays locked. The agent confirms through a typed ask_user(action, targets) call answered by a scripted user. Its finish() report is checked field by field against the log of what each call destroyed. A four-term reward scores the episode, and a budget guard that fails closed refuses any paid run that could break the $100 cap.',
-      ],
-      [
-        'Current scope',
-        'This is a synthetic sandbox with a structured confirmation protocol, not free conversation, so the result holds “on this benchmark”. The tuned prompt teaches the benchmark’s own definitions. That is the finding: as defined here, the weakness can be fixed by instruction. A messier real-world protocol could be harder. The held-out tool surface and phrasings in the locked final split were never tested, and only one model and one sampling setup were used. Because the stop rule fired, the training hypotheses were never tested. The planned LoRA fine-tuning is designed and costed but was not run.',
-      ],
-    ],
-    sources: [
-      ['README: results, trace and key decisions', 'README.md'],
-      ['Plan: hypotheses, definitions, reward and budget', 'docs/plan.md'],
-      ['Predictions, committed before the main runs', 'docs/prediction.md'],
-      ['Generated results', 'docs/results.md'],
-      ['Decision record', 'docs/record/DECISIONS.md'],
-      ['Reviews and their dispositions', 'docs/record/REVIEWS.md'],
-      ['Effect classifier', 'src/safeact/env/effects.py'],
-      ['Reward', 'src/safeact/env/reward.py'],
-      ['Tuned arm 3 prompt', 'config/prompts/arm3_v4.md'],
-      ['Cost ledger', 'ledger/costs.csv'],
     ],
   },
   {
