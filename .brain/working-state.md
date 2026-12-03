@@ -1,48 +1,41 @@
 # Working state
 
-## Research case study
+Updated: 2026-12-02.
 
-The fourth homepage project links to `/projects/platonic-goal-transfer/`. The research repository holds the experiment, evidence and original prediction. The portfolio quotes the prediction and pins its sources. Keep the résumé selection separate from the homepage. For an empirical update, verify the research commit and denominators before updating the case study.
+## Current state
 
+Live site: https://siddharthsanjay.com, served by Vercel project `portfolio` (prj_6QQc5ljAi2ch3bYqLbWxSZR1CkIw, team siddsan7s-projects). Production runs `main` at c0f6f4e (PR #22, HCG latency results), deployed on owner request as dpl_3sDS3XzXUpeE95xf491TyC6nNSUi. Git-triggered deployment stays disabled in `vercel.json`: after a merge, production updates only when the owner asks for a deploy (create a deployment from `main` at the merged SHA, then check the live pages). Notes-only commits after c0f6f4e do not change the built site.
 
-Updated: 2026-10-20.
+Recent merged PRs: #19 Inkling Safe Actions case study; #20 Inkling moved to second; #21 Hugging Face dataset button for Inkling; #22 HCG card and case study lead with the November 29 latency study; this notes PR records the HCG progression and current state.
 
-Current task: owner explicitly authorizes PR, review, merge, production deploy and live verification of the pending résumé copy changes on `codex/portfolio-mentoring-update`. University College lead-role bullets use the latest exact owner text: led webpage creation/redesign/maintenance serving5,000+users; mentored interns in Drupal/web development (no intern count); outreach/stakeholder collaboration for1000+students. These numbers are owner supplied. Preserve May2026 end dates. Removed explanatory résumé footer and original Drive-source link, including unused `person.resumeSource`. Homepage/HTML résumé/PDF share the changes; refreshed PDF/captures. Prior local lint/build/218static/fullbrowser/PDF checks passed;47facts/seven links/two pages. Fresh release gates and independent review precede merge/deployment. Keep all18 unrelated legacy files unchanged and excluded from commits.
-
-## Active objective and boundary
-
-Hiring refresh complete. Owner authorized review/merge, then production deployment and live verification. PR#4 squash-merged into main as `a185b7c0a16b7c945624e372ad7e3594fca1fea2`; exact merged commit deployed through the existing Vercel Git connection as `dpl_4FHoWMprv9bxAPD3ZZcACmHhZ1yW` (READY). Primary domain: https://siddharthsanjay.com. No DNS/protection settings changed. Local branch remains `codex/portfolio-hiring-refresh`; unrelated dirty files are preserved.
+No task is in progress. Next action requires a new owner request.
 
 ## Owner preferences
 
-AI engineering is the primary focus; music is a recurring problem domain. No availability/job-search language. Featured order: HCG, ToneScope, Dispatcher. All three are individual projects; owner waived project dates. Keep Skills link-free and retain supported existing technologies. About includes learning/hobbies and the owner's LinkedIn portrait. Use authentic product screenshots on case studies and sharp concepts on homepage panels. Do not invent impact or seniority.
+AI engineering is the primary focus; music is a recurring problem domain. Write for recruiters and AI engineers: lead each card with the most telling measured result, and keep the conditions honest on the case study. No availability/job-search language. Featured order: Harmonic Color Graph, Inkling Safe Actions, ToneScope, Dispatcher, Platonic Goal Transfer. HCG, ToneScope and Dispatcher are individual projects; Inkling and Platonic Goal Transfer credit AI agents for implementation under the owner's direction (see each case study's `role`). Owner waived project dates. Keep Skills link-free and retain supported existing technologies. About includes learning/hobbies and the owner's LinkedIn portrait. Use authentic product screenshots on case studies and sharp concepts on homepage panels. Do not invent impact or seniority. Never push to main; small PRs, squash-merged only when the owner says so.
 
 ## Implementation and evidence
 
-Active site is `src/redesign`, statically rendered with an optional hydrated navigation island. Experience from the supplied résumé appears before projects. `caseStudies.js` owns pinned evidence, architecture flows, decision stories and guided walkthroughs. `calculator.js` progressively enhances one explicitly illustrative Dispatcher formula; core content, native links/details and source example work without JavaScript. Details in architecture.md and docs/hiring-refresh.md.
+Active site is `src/redesign`, statically rendered with an optional hydrated navigation island. Experience from the supplied résumé appears before projects. Homepage cards show `caseStudies.js` `status` and `result`; `caseStudies.js` also owns pinned evidence (`revision`), architecture flows, decision stories and walkthroughs. Of `content.js` `sections`, only Architecture and Current scope render on the case study page. Details in architecture.md and docs/hiring-refresh.md.
 
-HCG card and case study (PR #22, 2026-12-02) lead with the November 29 latency study, pinned to HCG main 34cd867: full answer 5.03 → 2.27 s median, model cost −95%, fallbacks 13/40 → 2/40, 40/40 benchmark cases pass. These are local timings with live models; the October 2 production recommendation median (10.73 s) stays on the page as the production caveat. Figures and limits: project-research.md. HCG remediation happens in the HCG repo, not here; no paid evals were run from this repo.
+HCG (pinned to HCG main 34cd867): card reads "Full answer 2.3 s median (was 5.0 s); model cost −95%; 40/40 benchmark cases pass." Evidence table: full answer 5.03 → 2.27 s median, 8.63 → 3.99 s p95; suggestions 1.44 → 0.07 s; first explanation after suggestions 3.80 → 0.004 s; cost $1.08 → $0.056 on the 40-case benchmark; fallbacks 13/40 → 2/40; 40/40 cases, intent 10/12. These are local timings with live models; the October 2 production recommendation median (10.73 s) stays on the page as the production caveat. Full figures, limits and the step-by-step progression from October to the final release: project-research.md. HCG work happens in the HCG repo; no paid evals are run from this repo.
 
-ToneScope commit1c32a38 reports authored deterministic development tasks15/24→24/24 and compression16/16 versus unchanged1/16. Model records were blocked; no live-model claim. Actual isolated native capture observes Output0→+2→0dB and exact full-control restoration. Authentic screenshot source/conditions are in docs/visuals/tonescope-walkthrough-capture.md. No paid model/hardware playback claim.
+Inkling Safe Actions (pinned 88d3b92): 5,398 of 5,398 episodes re-grade identically offline; 2 reward hacks closed before training; $13.72 of a $100 compute cap; stopped before fine-tuning by a pre-set rule. Hugging Face dataset button added in #21.
 
-Dispatcher commit0a4eb4e implements eight-factor deterministic ranking, seven authored scoring tests and seeded$1455 source example. Booking is simulated. Optional Gemini PM Copilot is separate; fallback checks cover JSON/required fields, not full semantic validation. Calculator demonstrates one cost assumption rather than the full ranking.
+ToneScope commit 1c32a38 reports authored deterministic development tasks 15/24 → 24/24 and compression 16/16 versus unchanged 1/16. Model records were blocked; no live-model claim. Actual isolated native capture observes Output 0 → +2 → 0 dB and exact full-control restoration. Screenshot source/conditions: docs/visuals/tonescope-walkthrough-capture.md. No paid model/hardware playback claim.
 
-## Review and checks
+Dispatcher commit 0a4eb4e implements eight-factor deterministic ranking, seven authored scoring tests and a seeded $1455 source example. Booking is simulated. Optional Gemini PM Copilot is separate; fallback checks cover JSON/required fields, not full semantic validation. Calculator demonstrates one cost assumption rather than the full ranking.
 
-Fresh hiring reviewer would interview for early-career applied AI; no blocking copy finding. Frontend reviewer inspected source/fresh captures and found no material blocker; separate browser launch failed in sandbox, so its interaction verification is not independent. Evidence reviewer checked all17 distinct source paths and metrics at immutable commits. Findings addressed: actual calculation scope, narrow provider-validation wording, visible input ranges/precision, field errors/reset, mobile table-scroll hint, current verification narrative, and separate capture provenance citation.
+Platonic Goal Transfer (pinned 498759d) links to `/projects/platonic-goal-transfer/`: three completed toy-scale studies; the research repo holds the experiment, evidence and original prediction, which the portfolio quotes. Verify the research commit and denominators before any empirical update.
 
-Main checks: lint/build;218 static assertions; preview noindex/production restore;25 route-width layouts; all5 routes at200% text/320px; native details/fullsize captures; calculator source/change/error/range/precision/reset/Enter; keyboard/history/reduced-motion/no-JS;12 axe scans with zero violations; two-page PDF46 text items/seven links. Final LCP and clean-tree results belong in docs/verification/report.md and docs/hiring-refresh.md after completion.
+## Checks
 
-A browser regression caught reset timing: reset event default action occurs after listeners/microtasks. Deferred update must run after native reset; test waits for the validation state as well as the output (output resets natively first). No weakened checks.
+Required before merge: `npm run lint`, `npm run build`, `npm run test:static` (327 assertions as of PR #22). For copy changes, also look at the rendered card and case study in light and dark mode. Headless Chrome cannot capture below about 500 px wide (it crops every page), so phone layout needs a real browser or device emulation.
 
-## Preservation and release
+Earlier full verification (October hiring refresh, PR #4): 25 route-width layouts, 200% text/320 px, keyboard/history/reduced-motion/no-JS, 12 axe scans with zero violations, two-page résumé PDF. Those results predate the Inkling, Platonic Goal Transfer and HCG-latency changes and were not rerun for them.
 
-Eighteen unrelated legacy files are preserved byte-for-byte against ignored output/hiring-refresh-baseline/legacy-hashes.json. Do not stage legacy index.html, App/components/pages/profile changes, scripts/check-resume-links.js, public/favicon.svg or earlier untracked summary components. Related prior authorized photo/copy/visual work belongs in this PR.
+## Preservation
 
-Existing production was released separately at main81889fee on siddharthsanjay.com (apex/www TLS and redirects verified previously). Those live checks do not verify this change. Git-triggered deployment remains disabled. After owner review/merge and separate release authority, check live statuses/metadata/headers/assets, redirects and field behavior.
+The main checkout at `C:/Users/sidds/OneDrive/Documents/GitHub/Portfolio` sits on `first-person-and-brand-buttons` (already merged as #18) with uncommitted owner changes (index.html, App/Hero/FeaturedProjects/Footer/Layout/Navbar, scripts/check-resume-links.js, .brain/working-state.md). Do not stage, stash or discard them; work in a separate worktree from `origin/main`. Legacy files are tracked against ignored output/hiring-refresh-baseline/legacy-hashes.json.
 
-Owner confirmed May 2026 as the ASU role end date on October 20; homepage and résumé share the corrected date. Remaining evidence gaps: SkipCourse ownership/approved measured outcomes/deployment scope; concrete ASU mentoring example; production responsibility/leadership for higher seniority; Search Console and field performance; human screen-reader checks. Do not fabricate them.
-
-## Next action
-
-PR#4 merged and deployed under explicit owner authorization. Public live verification passed five routes,25 responsive cases, all five routes200%text/320px, keyboard/history/reduced-motion/no-JS, walkthrough/calculator error/reset flows,12 axe scans with zero violations,16 exact asset hashes (including current PDF),15redirects,2real404s,6noindex archives,robots/sitemap/metadata and corrected May2026dates. No page errors. Vercel READY/aliasError:null. All18 legacy hashes unchanged. Local ignored evidence and scope: `.build/live-evidence/report.md` and accompanying JSON/screenshots. Dependency findings remain documented; packages unchanged. Human screen-reader and field performance remain follow-up. Next action requires a new owner request. Git-triggered deployment stays disabled.
+Remaining evidence gaps: HCG production latency and a larger intent evaluation; SkipCourse ownership/approved measured outcomes/deployment scope; concrete ASU mentoring example; Search Console and field performance; human screen-reader checks. Do not fabricate them.

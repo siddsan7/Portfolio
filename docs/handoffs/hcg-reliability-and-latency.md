@@ -2,6 +2,8 @@
 
 Prepared October 19, 2026. This is a self-contained handoff from the portfolio review. It records source evidence and a proposed implementation workflow. It does not claim that new HCG fixes or live evaluations have been completed.
 
+**Status, December 2, 2026: the latency part is done.** HCG PRs #86–#97 (main 34cd867) brought the full answer to 2.27 s median / 3.99 s p95 in a local benchmark with live models, and the case study now shows those results (Portfolio PR #22). Production timing and a larger intent evaluation remain open. Results and step-by-step progression: `.brain/project-research.md`. The text below is the original October handoff, kept for history; its "active portfolio case study" description is out of date.
+
 ## User objective
 
 Diagnose and improve Harmonic Color Graph's intent-match failures, slow recommendation completion, and reliance on explanation fallbacks. Produce reproducible before/after evidence that can support an accurate portfolio case study. Preserve deterministic harmonic analysis, evidence grounding, cost controls, and the working product.

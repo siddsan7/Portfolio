@@ -13,6 +13,21 @@ Reviewed tree: 1db9cbf6a2cc57c34e76ec2f9ff862a5b7e3aa38; latency results re-revi
 - Recommendation source implements offline-trained feature weights, bounded user intent, plausibility filtering, and diversity selection. Do not reduce this project to a chatbot wrapper.
 - Dated production evaluation documents 40 cases, 100% schema validity/routing/tool correctness, and 75% intent match on only 12 intent-scored cases (9/12). A predeclared ten-query route-balanced median was 7,250.5 ms. The ten recommendation queries had a 10,734 ms median and failed the 8-second target; 12/40 responses used labeled fallbacks. These are scoped, historical reported results, not general guarantees or current independent measurements. Do not describe the intent metric as 30/40 or as a human musical-satisfaction measure.
 - November 29, 2026 latency study (`docs/eval/assistant-latency-2026-11-29.md`), now the case study's lead evidence. Same 50 warm requests before (main 7a95f1f) and after (integrated 6d292d3), live Haiku/Sonnet 5.5, local uvicorn server with seeded tools and SQLite, client-measured over SSE. Full answer 5.03 → 2.27 s median, 8.63 → 3.99 s p95; suggestions 1.44 → 0.07 s median, 3.64 → 1.62 s p95; first explanation after suggestions 3.80 → 0.004 s median. All five latency targets pass (suggestions p50 ≤1 s/p95 ≤2 s; first explanation p50 ≤1.5 s/p95 ≤3 s; full answer p95 ≤5 s). Live 40-case benchmark: model cost $1.08 (`f76/main.md`) → $0.056 (`f76/full-answer.md`), −95%; fallbacks 13/40 → 2/40, both by-design clarifications; 40/40 pass and all ten scores match main, intent 10/12 (83.3%) both before and after. Do not present these as production timings, and do not compare the 10/12 directly with the October 9/12 (different runs). Production DB and browser-rendered timing remain unmeasured.
+
+HCG metric progression (keep this history; the case study shows only the first and last rows). Client-measured median / p95 in seconds over SSE. Rows from "Nov baseline" on use the same 50 warm requests, live Haiku/Sonnet 5.5, local server with seeded tools and SQLite. Each change was measured against its own control run just before it, so read each row against its control, not the row above. Source: `docs/eval/assistant-latency-2026-11-29.md` at HCG main 34cd867.
+
+| Stage (commit) | Suggestions | First explanation after suggestions | Full answer | Other |
+| --- | --- | --- | --- | --- |
+| Oct 2 production HTTP/SSE (351a7db) | — | — | recommend-only 10.73 median; route-balanced 7.25 median | Intent 9/12; fallbacks 12/40; different run and conditions from everything below |
+| Nov 29 baseline, main (7a95f1f) | 1.44 / 3.64 | 3.80 / 5.83 | 5.03 / 8.63 | 21 of 69 explanation calls were repairs; benchmark cost $1.08, fallbacks 13/40, intent 10/12 |
+| Load the model client at start-up | — | — | cold request 13.6 → 10.0 spawn to final | Cold start of every route +2.5 s; warm requests unchanged |
+| Stream claims one by one (PR 91) | 1.41 / 2.47 | 1.53 / 3.05 | 4.29 / 6.49 | Repairs 21 → 1; fallbacks 13 → 3 |
+| Prompt caching (control: PR 91) | 1.43 / 3.38 → 1.12 / 2.59 | 1.58 / 5.99 → 1.91 / 6.62 | 4.46 / 8.36 → 4.34 / 8.48 | Mixed; met no target; cost $0.97 → $0.87 per run |
+| Parallel suggestion lookup (control: serial) | 1.08 / 3.04 → 1.10 / 2.34 | 2.58 / 6.65 → 2.05 / 5.21 | 4.79 / 7.82 → 4.25 / 6.30 | Retrieval node after intent 111 → 5 ms median |
+| Validated opening claim before the model call | 1.17 / 1.82 → 1.20 / 1.76 | 2.03 / 6.54 → 0.008 / 0.012 | 4.31 / 7.61 → 4.18 / 8.21 | First-explanation targets met |
+| Local parser for explicit next-chord requests | 1.04 / 1.77 → 0.26 / 1.59 | 0.005 / 0.007 → 0.012 / 0.027 | 4.23 / 8.24 → 4.03 / 8.10 | Suggestion targets met; 16 of 30 previews parsed locally |
+| Haiku draft, Sonnet repair (5778f49) | 0.26 / 1.59 → 0.26 / 1.79 | 0.012 / 0.027 → 0.007 / 0.021 | 4.03 / 8.10 → 2.38 / 4.20 | All five targets met; benchmark cost $0.056 |
+| Integrated release (6d292d3, merged as 34cd867) | 0.072 / 1.624 | 0.004 / 0.007 | 2.268 / 3.988 | All five targets met; 40/40; fallbacks 2/40 (clarifications) |
 - README mixes old future-phase text/open gates with newer implemented features. Reconcile against dated evidence before publishing status or performance claims.
 
 Sources:
