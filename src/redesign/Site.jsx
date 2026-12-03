@@ -113,9 +113,9 @@ function Home() {
           label="Featured projects"
           title="Featured projects"
         >
-          AI engineering through grounded recommendations, controlled assistant
-          actions, explainable decision support, agent safety evaluation, and a
-          controlled research study.
+          AI engineering through grounded recommendations, agent safety
+          evaluation, controlled assistant actions, explainable decision
+          support, and a controlled research study.
         </SectionHeading>
         <div className="project-list">
           {projects.map((p, i) => (
