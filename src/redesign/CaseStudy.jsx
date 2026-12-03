@@ -72,7 +72,11 @@ export default function CaseStudy({ project, nextProject }) {
           <ArrowLink href="#evidence">Inspect the evidence</ArrowLink>
           {detail.alias && <ArrowLink href="#alias-study">Invented-name results</ArrowLink>}
           {detail.findings && <ArrowLink href="#findings">Reward hacks found</ArrowLink>}
-          <GitHubLink href={project.repo} aria-label={`${project.name} on GitHub`} />
+          {/* The brand buttons wrap as one group, so they stay side by side. */}
+          <span className="case-brand-links">
+            <GitHubLink href={project.repo} aria-label={`${project.name} on GitHub`} />
+            {detail.dataset && <HuggingFaceLink href={detail.dataset.href} aria-label={detail.dataset.ariaLabel} />}
+          </span>
         </div>
       </header>
       <figure className="product-screenshot">
