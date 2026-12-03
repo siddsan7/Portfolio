@@ -36,8 +36,8 @@ export const projects = [
       src: '/assets/screenshots/harmonic-color-graph.webp',
       width: 1600,
       height: 1200,
-      alt: 'Harmonic Color Graph showing a connected harmonic atlas, route controls, and a chord inspector in C major.',
-      caption: 'The harmonic atlas in the running application, with route exploration and chord inspection.',
+      alt: 'Harmonic Color Graph’s atlas around the I chord in C major, beside a selected-chord panel listing where C major tends to go next and a route picker.',
+      caption: 'The harmonic atlas on the live site, with the selected chord’s likely next moves and a route picker.',
     },
     premise: 'Ground AI recommendations in inspectable evidence.',
     summary:

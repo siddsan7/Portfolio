@@ -49,6 +49,11 @@ function ProjectPanel({ project, index }) {
             Case study
           </ArrowLink>
           <ArrowLink href={`/projects/${project.slug}/#walkthrough`}>Walkthrough</ArrowLink>
+          {project.caseStudy.demo && (
+            <ArrowLink href={project.caseStudy.demo.href} aria-label={`${project.name} live atlas`}>
+              Live atlas
+            </ArrowLink>
+          )}
           <GitHubLink href={project.repo} aria-label={`${project.name} on GitHub`} />
         </div>
       </div>
