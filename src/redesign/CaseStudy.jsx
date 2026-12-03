@@ -67,11 +67,11 @@ export default function CaseStudy({ project, nextProject }) {
         </dl>
         <p className="methods">{project.methods}</p>
         <div className="case-actions">
+          {detail.demo && <ArrowLink href={detail.demo.href}>{detail.demo.label}</ArrowLink>}
           <ArrowLink href="#walkthrough">Follow the walkthrough</ArrowLink>
           <ArrowLink href="#evidence">Inspect the evidence</ArrowLink>
           {detail.alias && <ArrowLink href="#alias-study">Invented-name results</ArrowLink>}
           {detail.findings && <ArrowLink href="#findings">Reward hacks found</ArrowLink>}
-          {detail.demo && <ArrowLink href={detail.demo.href}>{detail.demo.label}</ArrowLink>}
           <GitHubLink href={project.repo} aria-label={`${project.name} on GitHub`} />
         </div>
       </header>
