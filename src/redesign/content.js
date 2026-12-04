@@ -60,11 +60,11 @@ export const projects = [
       ],
       [
         'Validation and evidence',
-        'I built a latency harness that measures what the user sees over SSE (suggestions, first explanation text, full answer) and joins it to per-node server timings. Profiling showed the explanation step took most of the time (3.64 of 5.03 seconds at the median), and 21 of its 69 model calls were repairs. Over six measured changes on the same 50 warm requests, the median full answer fell from 5.03 to 2.27 seconds and the p95 from 8.63 to 3.99 seconds. The median time to suggestions fell from 1.44 to 0.07 seconds. All five latency targets now pass. On the live 40-case benchmark, model cost fell 95% ($1.08 to $0.056) and fallbacks fell from 13 to 2, both by-design clarifications. All 40 cases still pass, and every quality score matches the slower baseline, including 10 of 12 intent cases.',
+        'I built a latency harness that measures what the user sees over SSE (suggestions, first explanation text, full answer) and joins it to per-node server timings. Profiling showed the explanation step took most of the time (3.64 of 5.03 seconds at the median), and 21 of its 69 model calls were repairs. Over six measured changes on the same 50 warm requests, the median full answer fell from 5.03 to 2.27 seconds and the p95 from 8.63 to 3.99 seconds. The median time to suggestions fell from 1.44 to 0.07 seconds. All five latency targets now pass. On the live 40-case benchmark, model cost fell 95% ($1.08 to $0.056) and fallbacks fell from 13 to 2, both by-design clarifications. All 40 cases still pass, and every quality score matches the slower baseline, including 10 of 12 intent cases. I then measured production: the first run showed it still drafting with Sonnet, at 5.09 seconds median. After switching production to Haiku drafting, the same 19 requests took 2.60 seconds median, and cost per answer fell from $0.027 to $0.00085. Production meets four of the five latency targets.',
       ],
       [
         'Current scope',
-        'These timings come from a local server with live models, seeded tools, and SQLite. Production database and browser-rendered timing still need re-measuring; the October 2, 2026 production run recorded a 10.73-second recommendation median. Intent match uses 12 scored cases, so a larger intent evaluation and musician review are the next steps.',
+        'Production meets four of five latency targets; suggestions for generation requests still take 1.5–2 seconds. Next: bring those under a second, remove the 6–8 second cold start after idle periods, and grow the intent evaluation beyond 12 scored cases with musician review.',
       ],
     ],
     sources: [
@@ -72,6 +72,10 @@ export const projects = [
       [
         'Recommendation scorer',
         'harmonic-color-graph/backend/app/recommend/scorer.py',
+      ],
+      [
+        'December 3, 2026 production latency',
+        'harmonic-color-graph/docs/eval/assistant-latency-production-2026-12-02.md',
       ],
       [
         'November 29, 2026 latency study',
